@@ -1,0 +1,6 @@
+{
+  "name": "Soal Selidik & Prospek Puremil",
+  "description": "Borang soal selidik dan tangkapan prospek interaktif untuk Puremil dalam Bahasa Melayu dengan penyerahan ke Google Sheet dan WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
