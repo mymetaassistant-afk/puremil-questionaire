@@ -38,6 +38,7 @@ const INITIAL_FORM_DATA: QuestionnaireData = {
   CONTACT_NAME: '',
   CONTACT_PHONE: '',
   CHILD_NAME: '',
+  REF_CODE: '',
   NOTES: '',
   CONSENT_CONTACT: true,
 };
@@ -89,6 +90,28 @@ export default function App() {
   };
 
   useEffect(() => {
+    let refCode = '';
+    if (typeof window !== 'undefined') {
+      const searchParams = new URLSearchParams(window.location.search);
+      const refFromUrl = searchParams.get('ref') || searchParams.get('aff');
+      if (refFromUrl) {
+        refCode = refFromUrl.trim();
+        try {
+          localStorage.setItem('puremil_ref_code', refCode);
+        } catch (e) {
+          console.error(e);
+        }
+      } else {
+        try {
+          refCode = localStorage.getItem('puremil_ref_code') || '';
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    }
+    if (refCode) {
+      setFormData((prev) => ({ ...prev, REF_CODE: refCode }));
+    }
     fetchLeads();
   }, []);
 
@@ -175,11 +198,14 @@ export default function App() {
       }
 
       const formattedPhone = formatPhoneNumber(formData.CONTACT_PHONE || '');
+      const refCodeStored = typeof window !== 'undefined' ? (localStorage.getItem('puremil_ref_code') || '') : '';
+      const finalRefCode = formData.REF_CODE || refCodeStored || '-';
 
       const payload = {
         ...formData,
         CHILD_NAME: formData.CHILD_NAME || '',
         CONTACT_PHONE: formattedPhone,
+        REF_CODE: finalRefCode,
         CHILD_AGE: finalChildAge,
         PRIMARY_GOAL: finalGoal,
         FLOW_ID: formData.PRIMARY_GOAL || formData.ADULT_STATUS || '-',
@@ -190,7 +216,7 @@ export default function App() {
         ACTION_TYPE: 'Soal Selidik Puremil'
       };
 
-      setFormData(prev => ({ ...prev, CONTACT_PHONE: formattedPhone }));
+      setFormData(prev => ({ ...prev, CONTACT_PHONE: formattedPhone, REF_CODE: finalRefCode }));
 
       const res = await fetch('/api/leads', {
         method: 'POST',
@@ -219,7 +245,8 @@ export default function App() {
   };
 
   const handleResetForm = () => {
-    setFormData(INITIAL_FORM_DATA);
+    const refCodeStored = typeof window !== 'undefined' ? (localStorage.getItem('puremil_ref_code') || '') : '';
+    setFormData({ ...INITIAL_FORM_DATA, REF_CODE: refCodeStored });
     setSubmittedLeadId('');
     setCurrentStep(1);
     window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -129,9 +129,9 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = ({
     var rawPhone = data.CONTACT_PHONE || data.phone || "";
     var formattedPhone = formatPhoneNumber(rawPhone);
 
-    // 2. Senarai Tajuk Lajur (Sudah ditambah CHILD_NAME)
+    // 2. Senarai Tajuk Lajur (Sudah ditambah CHILD_NAME dan REF_CODE)
     var headers = [
-      "LEAD_ID", "TIMESTAMP", "BUYER_TYPE", "PRIMARY_GOAL", "FLOW_ID", 
+      "LEAD_ID", "TIMESTAMP", "REF_CODE", "BUYER_TYPE", "PRIMARY_GOAL", "FLOW_ID", 
       "CHILD_NAME", "CHILD_AGE",
       "ADULT_STATUS", "MILK_TYPE", "BRAND", "PREFERENCE_NOTE", "MILK_REJECT",
       "PREVIOUS_TRY_NOTE", "NIGHT_FEED", "BOTTLES_PER_DAY", "OTHER_SYMPTOMS",
@@ -147,6 +147,7 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = ({
     sheet.appendRow([
       data.LEAD_ID || "",
       data.TIMESTAMP || "",
+      data.REF_CODE || data.ref || data.aff || "",
       data.BUYER_TYPE || "",
       data.PRIMARY_GOAL || "",
       data.FLOW_ID || "",
@@ -368,6 +369,11 @@ function relayToCloudflareWorker(data, formattedPhone) {
                           <span className="px-2 py-0.5 bg-pink-50 text-pink-700 border border-pink-200 font-bold rounded-md text-[10px]">
                             {lead.BUYER_TYPE}
                           </span>
+                          {lead.REF_CODE && lead.REF_CODE !== '-' && (
+                            <span className="px-2 py-0.5 bg-purple-50 text-purple-700 border border-purple-200 font-mono font-bold rounded-md text-[10px]" title="Kod Ejen / Rujukan">
+                              Ref: {lead.REF_CODE}
+                            </span>
+                          )}
                         </div>
                         <p className="text-[11px] text-slate-500 font-mono mt-0.5">
                           ID: {lead.LEAD_ID} • {lead.TIMESTAMP}

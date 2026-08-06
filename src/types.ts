@@ -40,6 +40,7 @@ export interface QuestionnaireData {
   // System & Metadata
   LEAD_ID?: string;
   TIMESTAMP?: string;
+  REF_CODE?: string;
   ACTION_TYPE?: string;
   SOURCE?: string;
   STATUS?: 'Baharu' | 'Dihubungi' | 'Selesai';
@@ -49,6 +50,7 @@ export interface QuestionnaireData {
 export interface LeadRecord extends Omit<QuestionnaireData, 'OTHER_SYMPTOMS' | 'CONSENT_CONTACT' | 'STATUS' | 'BOT_REPLY_SENT' | 'MILK_TYPE' | 'EATING_GROWTH_ISSUES'> {
   LEAD_ID: string;
   TIMESTAMP: string;
+  REF_CODE?: string;
   BUYER_TYPE: BuyerType;
   PRIMARY_GOAL: string;
   FLOW_ID?: string;

@@ -13,6 +13,19 @@ interface Step6Props {
 export const Step6ThankYou: React.FC<Step6Props> = ({ data, leadId, onReset }) => {
   const [copied, setCopied] = React.useState(false);
 
+  const rawRef = data.REF_CODE || (typeof window !== 'undefined' ? (localStorage.getItem('puremil_ref_code') || '') : '');
+  const cleanRef = rawRef && rawRef !== '-' ? rawRef.trim() : '';
+
+  const landingPageUrl = cleanRef
+    ? `https://susupuremil.com/khas/?ref=${encodeURIComponent(cleanRef)}`
+    : 'https://susupuremil.com/khas/';
+
+  const whatsappMessage = cleanRef
+    ? `Salam Puremil, saya nak tanya berkenaan susu Puremil. [REF: ${cleanRef}]`
+    : `Salam Puremil, saya nak tanya berkenaan susu Puremil.`;
+
+  const whatsappUrl = `https://wa.me/601162978696?text=${encodeURIComponent(whatsappMessage)}`;
+
   const handleCopyLeadId = () => {
     if (leadId) {
       navigator.clipboard.writeText(leadId);
@@ -109,7 +122,7 @@ export const Step6ThankYou: React.FC<Step6Props> = ({ data, leadId, onReset }) =
 
         {/* Button 1 (Pink): Info lengkap Puremil */}
         <a
-          href="https://susupuremil.com/khas/"
+          href={landingPageUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="w-full py-3.5 px-5 bg-gradient-to-r from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 text-white font-bold rounded-2xl flex items-center justify-between shadow-md shadow-pink-100 transition-all active:scale-[0.99] group text-sm"
@@ -125,7 +138,7 @@ export const Step6ThankYou: React.FC<Step6Props> = ({ data, leadId, onReset }) =
 
         {/* Button 2 (Green): Nak tanya di WhatsApp */}
         <a
-          href="https://wa.me/601162978696"
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="w-full py-3.5 px-5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-2xl flex items-center justify-between shadow-md shadow-emerald-100 transition-all active:scale-[0.99] group text-sm"

@@ -20,6 +20,7 @@ if (!fs.existsSync(DATA_DIR)) {
 interface LeadData {
   LEAD_ID: string;
   TIMESTAMP: string;
+  REF_CODE?: string;
   BUYER_TYPE: string;
   PRIMARY_GOAL: string;
   FLOW_ID?: string;
@@ -141,6 +142,7 @@ app.post("/api/leads", async (req, res) => {
     const lead: LeadData = {
       LEAD_ID: leadId,
       TIMESTAMP: formattedTimestamp,
+      REF_CODE: rawData.REF_CODE || rawData.ref || rawData.aff || "-",
       BUYER_TYPE: rawData.BUYER_TYPE || "-",
       PRIMARY_GOAL: rawData.PRIMARY_GOAL || "-",
       FLOW_ID: rawData.FLOW_ID || rawData.PRIMARY_GOAL || "-",
@@ -217,6 +219,7 @@ app.get("/api/leads/export", (_req, res) => {
   const headers = [
     "LEAD_ID",
     "TIMESTAMP",
+    "REF_CODE",
     "BUYER_TYPE",
     "PRIMARY_GOAL",
     "FLOW_ID",
